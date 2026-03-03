@@ -7,12 +7,54 @@
 
 import UIKit
 
+class MockURLProtocol: URLProtocol {
+    
+    public static func stub(url: String, json: String, statusCode: Int) {
+        guard let url = URL(string: url),
+              let data = json.data(using: .utf8),
+              let response = HTTPURLResponse(url: url, statusCode: statusCode, httpVersion: nil, headerFields: nil)
+        else { return }
+        
+        mockResponses[url] = (data, response)
+    }
+
+
+    private static var mockResponses: [URL: (Data, HTTPURLResponse)] = [:]
+    
+    override class func canInit(with request: URLRequest) -> Bool {
+        return true
+    }
+    
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest {
+        return request
+    }
+    
+    override func startLoading() {
+        guard let url = request.url else {
+            client?.urlProtocolDidFinishLoading(self)
+            return
+        }
+        
+        if let (data, response) = Self.mockResponses[url] {
+            client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+            client?.urlProtocol(self, didLoad: data)
+            client?.urlProtocolDidFinishLoading(self)
+        }
+    }
+    
+    override func stopLoading() {
+    }
+}
+
 class TestAppDelegate: UIResponder, UIApplicationDelegate {
 
 
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        
+        
+        URLProtocol.registerClass(MockURLProtocol.self)
+
         return true
     }
 
