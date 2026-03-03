@@ -24,6 +24,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		BD3A8BC82F578024004E1DB0 /* FastApp.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; name = FastApp.xctestplan; path = FastAppTests/FastApp.xctestplan; sourceTree = "<group>"; };
 		BD5770CD2F5778EB0008870E /* FastApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FastApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BD5770E32F5778EC0008870E /* FastAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FastAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BD5770ED2F5778EC0008870E /* FastAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FastAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -88,6 +89,7 @@
 		BD5770C42F5778EB0008870E = {
 			isa = PBXGroup;
 			children = (
+				BD3A8BC82F578024004E1DB0 /* FastApp.xctestplan */,
 				BD5770CF2F5778EB0008870E /* FastApp */,
 				BD5770E62F5778EC0008870E /* FastAppTests */,
 				BD5770F02F5778EC0008870E /* FastAppUITests */,

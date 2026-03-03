@@ -1,0 +1,44 @@
+{
+  "configurations" : [
+    {
+      "id" : "B0182105-48BF-469E-82F1-D433DABEA2E5",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "environmentVariableEntries" : [
+      {
+        "key" : "IS_RUNNING_TESTS",
+        "value" : "1"
+      }
+    ],
+    "performanceAntipatternCheckerEnabled" : true,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:FastApp.xcodeproj",
+      "identifier" : "BD5770CC2F5778EB0008870E",
+      "name" : "FastApp"
+    }
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:FastApp.xcodeproj",
+        "identifier" : "BD5770E22F5778EC0008870E",
+        "name" : "FastAppTests"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:FastApp.xcodeproj",
+        "identifier" : "BD5770EC2F5778EC0008870E",
+        "name" : "FastAppUITests"
+      }
+    }
+  ],
+  "version" : 1
+}
